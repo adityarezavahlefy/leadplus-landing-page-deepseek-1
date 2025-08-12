@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified B2B Database — Leads+</title>
+    <meta name="description" content="Leads+ gives you verified B2B data for your sales team. Reduce bounce, get more replies. Pay-as-you-go & monthly plans.">
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        :root {
+            --primary: #000000;
+            --secondary: #d9d9d9;
+            --bg: #ffffff;
+            --radius: 16px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: 220ms ease-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Public Sans', sans-serif;
+            color: var(--primary);
+            background: var(--bg);
+            line-height: 1.5;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        
+        h1 {
+            font-size: 2.25rem;
+        }
+        
+        h2 {
+            font-size: 1.75rem;
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            max-width: 65ch;
+        }
+        
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        section {
+            padding: 64px 0;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 32px;
+        }
+        
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke-width: 1.5;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        /* List */
+        .list {
+            list-style: none;
+            margin: 16px 0;
+        }
+        
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 96px 0;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-globe {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .hero-globe {
+                animation: none;
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Clients */
+        .clients {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            overflow-x: auto;
+            padding: 16px 0;
+            margin-top: 48px;
+            scrollbar-width: none;
+        }
+        
+        .clients::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .client-logo {
+            height: 40px;
+            opacity: 0.7;
+            transition: opacity 200ms ease;
+        }
+        
+        .client-logo:hover {
+            opacity: 1;
+        }
+        
+        /* Problem/Solution Sections */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 32px 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--secondary);
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        /* Workflow */
+        .workflow {
+            counter-reset: workflow;
+        }
+        
+        .workflow-step {
+            position: relative;
+            padding-left: 56px;
+            margin-bottom: 32px;
+        }
+        
+        .workflow-step::before {
+            counter-increment: workflow;
+            content: counter(workflow);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* Research */
+        .chart {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+            margin: 32px 0;
+        }
+        
+        .bar {
+            width: 60px;
+            background: var(--secondary);
+            position: relative;
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .bar::after {
+            content: attr(data-value);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .bar-1 {
+            height: 40%;
+            background: var(--primary);
+        }
+        
+        .bar-2 {
+            height: 30%;
+            background: var(--primary);
+        }
+        
+        /* Pricing */
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        
+        .toggle-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .toggle-input {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .toggle-label {
+            display: flex;
+            background: var(--secondary);
+            border-radius: 30px;
+            padding: 4px;
+            cursor: pointer;
+        }
+        
+        .toggle-option {
+            padding: 8px 24px;
+            border-radius: 30px;
+            transition: background 200ms ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: var(--bg);
+            border-radius: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 220ms ease-out;
+        }
+        
+        .toggle-input:checked ~ .toggle-slider {
+            transform: translateX(100%);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .pricing-card {
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+        
+        .popular {
+            position: relative;
+        }
+        
+        .popular::after {
+            content: "Most Popular";
+            position: absolute;
+            top: -8px;
+            right: 16px;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 16px;
+            border: 1px solid var(--secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            padding: 0 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 220ms ease-out, padding 220ms ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 16px 16px;
+            max-height: 300px;
+        }
+        
+        /* CTA Strip */
+        .cta-strip {
+            background: var(--primary);
+            color: var(--bg);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-strip h2 {
+            color: var(--bg);
+        }
+        
+        /* Contact Form */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--secondary);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: inherit;
+        }
+        
+        textarea {
+            min-height: 120px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            padding: 64px 0 32px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-links a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Before/After Slider */
+        .slider-container {
+            position: relative;
+            margin: 32px 0;
+        }
+        
+        .slider-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+        }
+        
+        .slider-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: var(--radius) 0 0 var(--radius);
+        }
+        
+        .slider-handle {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--bg);
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 10;
+        }
+        
+        .slider-handle::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 32px;
+            height: 32px;
+            background: var(--bg);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 16px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(100%);
+            transition: transform 220ms ease-out;
+            z-index: 100;
+            display: none;
+        }
+        
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+        
+        .sticky-cta .btn {
+            width: 100%;
+        }
+        
+        /* Animation Toggle */
+        .animation-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--secondary);
+            transition: .2s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--bg);
+            transition: .2s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        
+        /* Responsive */
+        @media (min-width: 481px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            section {
+                padding: 48px 0;
+            }
+            
+            .hero {
+                padding: 64px 0;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .sticky-cta {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .hero-globe {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 24px 0;">
+                <a href="#" style="font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--primary);">Leads+</a>
+                <div style="display: flex; align-items: center; gap: 24px;">
+                    <div style="display: none;">
+                        <a href="#services" style="margin: 0 12px; text-decoration: none; color: var(--primary);">Services</a>
+                        <a href="#how-it-works" style="margin: 0 12px; text-decoration: none; color: var(--primary);">How It Works</a>
+                        <a href="#proof" style="margin: 0 12px; text-decoration: none; color: var(--primary);">Proof of Work</a>
+                        <a href="#pricing" style="margin: 0 12px; text-decoration: none; color: var(--primary);">Pricing</a>
+                        <a href="#faq" style="margin: 0 12px; text-decoration: none; color: var(--primary);">FAQ</a>
+                        <a href="#contact" style="margin: 0 12px; text-decoration: none; color: var(--primary);">Contact</a>
+                    </div>
+                    <a href="#sample" class="btn btn-primary">Get Sample Data</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container grid grid-2">
+            <div class="hero-content">
+                <h1>Verified B2B Database for Your Sales Team</h1>
+                <p>Reduce bounce, get more replies, and focus on closing deals — we give you valid and relevant data.</p>
+                
+                <ul class="list">
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Verified work emails</span>
+                    </li>
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Full name, title, company, location, revenue (optional)</span>
+                    </li>
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Bonus WhatsApp contacts for C-level</span>
+                    </li>
+                </ul>
+                
+                <div class="btn-group">
+                    <a href="#sample" class="btn btn-primary">Get Sample Data</a>
+                    <a href="#contact" class="btn btn-secondary">Book a Call</a>
+                </div>
+                
+                <div class="animation-toggle">
+                    <span>Turn off animation</span>
+                    <label class="switch">
+                        <input type="checkbox" id="animationToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="hero-globe" id="globe">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#d9d9d9" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="60" fill="none" stroke="#d9d9d9" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="40" fill="none" stroke="#d9d9d9" stroke-width="1.5"/>
+                    <path d="M20 100 H180" fill="none" stroke="#000000" stroke-width="1.5"/>
+                    <path d="M100 20 V180" fill="none" stroke="#000000" stroke-width="1.5"/>
+                    <path d="M30 30 L170 170" fill="none" stroke="#000000" stroke-width="1.5"/>
+                    <path d="M170 30 L30 170" fill="none" stroke="#000000" stroke-width="1.5"/>
+                    <circle cx="140" cy="80" r="2" fill="#000000"/>
+                    <circle cx="60" cy="120" r="2" fill="#000000"/>
+                    <circle cx="120" cy="140" r="2" fill="#000000"/>
+                    <circle cx="80" cy="60" r="2" fill="#000000"/>
+                    <circle cx="100" cy="100" r="2" fill="#000000"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="clients">
+                <svg class="client-logo" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="30" font-family="Public Sans" font-size="24" font-weight="700">Client 1</text>
+                </svg>
+                <svg class="client-logo" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="30" font-family="Public Sans" font-size="24" font-weight="700">Client 2</text>
+                </svg>
+                <svg class="client-logo" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="30" font-family="Public Sans" font-size="24" font-weight="700">Client 3</text>
+                </svg>
+                <svg class="client-logo" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="30" font-family="Public Sans" font-size="24" font-weight="700">Client 4</text>
+                </svg>
+                <svg class="client-logo" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="30" font-family="Public Sans" font-size="24" font-weight="700">Client 5</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Unaware -->
+    <section id="problem-unaware" class="container">
+        <h2>Many B2B sales teams waste time with bad data</h2>
+        <p>Many B2B sales teams in Indonesia still search for clients the old way — buying random lists, copying from LinkedIn, or scraping websites.</p>
+        
+        <div class="comparison">
+            <div>
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="360" height="260" rx="16" fill="#d9d9d9"/>
+                    <rect x="40" y="40" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="100" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="160" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="220" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <text x="50" y="70" font-family="Public Sans" font-size="14" fill="#ff0000">✗ Wrong emails</text>
+                    <text x="50" y="130" font-family="Public Sans" font-size="14" fill="#ff0000">✗ Missing data</text>
+                    <text x="50" y="190" font-family="Public Sans" font-size="14" fill="#ff0000">✗ Outdated info</text>
+                    <text x="50" y="250" font-family="Public Sans" font-size="14" fill="#ff0000">✗ Personal emails</text>
+                </svg>
+            </div>
+            <div>
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="360" height="260" rx="16" fill="#d9d9d9"/>
+                    <rect x="40" y="40" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="100" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="160" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="220" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <text x="50" y="70" font-family="Public Sans" font-size="14" fill="#00aa00">✓ Verified emails</text>
+                    <text x="50" y="130" font-family="Public Sans" font-size="14" fill="#00aa00">✓ Complete data</text>
+                    <text x="50" y="190" font-family="Public Sans" font-size="14" fill="#00aa00">✓ Up-to-date</text>
+                    <text x="50" y="250" font-family="Public Sans" font-size="14" fill="#00aa00">✓ Work contacts</text>
+                </svg>
+            </div>
+        </div>
+        
+        <p>Some use tools like Lusha, Apollo.io, or LinkedIn Sales Navigator, but often the data is outdated, incomplete, or uses personal emails. They don't see how much time and effort they waste, or how bad data hurts results.</p>
+    </section>
+
+    <!-- Problem Aware -->
+    <section id="problem-aware" style="background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-center">The hidden costs of bad data</h2>
+            <p class="text-center">Sales teams spend weeks building lists. Emails bounce. Phone numbers are wrong. LinkedIn contacts have moved. Finding verified data is slow and frustrating, taking time away from closing deals.</p>
+            
+            <div style="max-width: 400px; margin: 0 auto;">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#d9d9d9" stroke-width="8"/>
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#000000" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="150.72" transform="rotate(-90 100 100)">
+                        <animate attributeName="stroke-dashoffset" from="251.2" to="150.72" dur="1s" begin="0.5s" fill="freeze"/>
+                    </circle>
+                    <text x="100" y="100" font-family="Public Sans" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="middle">40%</text>
+                    <text x="100" y="130" font-family="Public Sans" font-size="14" text-anchor="middle">wasted time</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Aware -->
+    <section id="solution-aware">
+        <div class="container">
+            <h2 class="text-center">How Leads+ Works</h2>
+            <p class="text-center">Our 5-step process ensures you get the highest quality data for your sales team.</p>
+            
+            <div class="workflow" style="max-width: 600px; margin: 48px auto;">
+                <div class="workflow-step">
+                    <h3>Source data from trusted platforms</h3>
+                    <p>We gather data from reliable sources to ensure a solid foundation for verification.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>Verify contacts with a database verifier</h3>
+                    <p>Each contact goes through rigorous verification to confirm accuracy.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>Double-check list for ICP match</h3>
+                    <p>We ensure the contacts match your ideal customer profile.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>Deliver clean, ready-to-use database</h3>
+                    <p>You receive a perfectly formatted database ready for your outreach.</p>
+                </div>
+                <div class="workflow-step">
+                    <h3>Improve based on feedback</h3>
+                    <p>We continuously refine our process based on your results and feedback.</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
+                <span class="badge">+Higher email deliverability</span>
+                <span class="badge">+More replies from right people</span>
+                <span class="badge">+More selling time</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Based on Research -->
+    <section id="research" style="background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-center">Based on Research</h2>
+            <p class="text-center">We help you avoid common data problems with verified contacts.</p>
+            
+            <div class="chart">
+                <div class="bar bar-1" data-value="40%"></div>
+                <div class="bar bar-2" data-value="30%"></div>
+            </div>
+            
+            <p class="text-center">Typical problems with unverified data: 40% junk email, 30% bounce rate.</p>
+        </div>
+    </section>
+
+    <!-- Our Service -->
+    <section id="services">
+        <div class="container grid grid-2">
+            <div>
+                <h2>Valid & Clean Database</h2>
+                <p>Get accurate B2B contact data that matches your ideal customer profile, verified through our multi-step process.</p>
+                
+                <ul class="list">
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Matches your ICP</span>
+                    </li>
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Multi-step verification</span>
+                    </li>
+                    <li class="list-item">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        <span>Ready for outreach</span>
+                    </li>
+                </ul>
+                
+                <div class="btn-group">
+                    <a href="#sample" class="btn btn-primary">See Sample Fields</a>
+                </div>
+            </div>
+            
+            <div>
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="360" height="260" rx="16" fill="#d9d9d9"/>
+                    <rect x="40" y="40" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="100" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="160" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <rect x="40" y="220" width="320" height="40" rx="8" fill="#ffffff"/>
+                    <text x="50" y="70" font-family="Public Sans" font-size="14" fill="#000000">John Doe, CEO, Acme Inc (johndoe@acme.com)</text>
+                    <text x="50" y="130" font-family="Public Sans" font-size="14" fill="#000000">Jane Smith, Marketing Director, Globex Corp (jane.smith@globex.com)</text>
+                    <text x="50" y="190" font-family="Public Sans" font-size="14" fill="#000000">Mike Johnson, CTO, Stark Industries (mjohnson@stark.com)</text>
+                    <text x="50" y="250" font-family="Public Sans" font-size="14" fill="#000000">Sarah Williams, CFO, Wayne Enterprises (swilliams@wayne.com)</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Data Fields -->
+    <section id="sample" style="background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-center">Sample Data Fields</h2>
+            <p class="text-center">Our database includes these standard fields, with optional fields available.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 32px 0;">
+                <span class="badge">Full Name</span>
+                <span class="badge">Job Title</span>
+                <span class="badge">Work Email</span>
+                <span class="badge">Company</span>
+                <span class="badge">Company LinkedIn</span>
+                <span class="badge">Personal LinkedIn</span>
+                <span class="badge">Location</span>
+                <span class="badge">Industry</span>
+                <span class="badge">Employee Size</span>
+                <span class="badge">Revenue (optional)</span>
+            </div>
+            
+            <div class="btn-group" style="justify-content: center;">
+                <a href="#" class="btn btn-primary">Download Sample CSV</a>
+                <a href="#contact" class="btn btn-secondary">Request Custom Fields</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2 class="text-center">How It Works</h2>
+            
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 48px;">
+                <div class="card">
+                    <h3>1. Source data</h3>
+                    <p>We collect data from trusted platforms to ensure quality from the start.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Validate ICP</h3>
+                    <p>We verify each contact matches your ideal customer profile criteria.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Final quality check</h3>
+                    <p>Our team does a manual review before delivery.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Deliver database + guide</h3>
+                    <p>You receive your verified contacts with a usage guide.</p>
+                </div>
+            </div>
+            
+            <div class="btn-group" style="justify-content: center; margin-top: 32px;">
+                <a href="#contact" class="btn btn-primary">Discuss Your ICP</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof of Work -->
+    <section id="proof" style="background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-center">Proof of Work</h2>
+            <p class="text-center">See the difference verified data makes for our clients.</p>
+            
+            <div class="slider-container">
+                <img class="slider-image" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23d9d9d9'/%3E%3Ctext x='400' y='200' font-family='Public Sans' font-size='24' text-anchor='middle'%3EBefore/After Comparison%3C/text%3E%3C/svg%3E" alt="Before/After results comparison">
+                <div class="slider-before">
+                    <img class="slider-image" src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23ffffff'/%3E%3Ctext x='400' y='200' font-family='Public Sans' font-size='24' text-anchor='middle'%3EBefore: High bounce, low response%3C/text%3E%3C/svg%3E" alt="Before results">
+                </div>
+                <div class="slider-handle"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 32px 0;">
+                <span class="badge">Bounce ↓ <span id="bounceCounter">35%</span></span>
+                <span class="badge">Open Rate ↑ <span id="openCounter">15%</span></span>
+                <span class="badge">Reply Rate ↑ <span id="replyCounter">8%</span></span>
+            </div>
+            
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p>"Leads+ helped us reduce bounce rate by 60% and increase replies by 3x. Their data is the most accurate we've used."</p>
+                <p style="font-weight: 600; margin-top: 8px;">— Sarah K., Sales Director</p>
+            </div>
+            
+            <div class="btn-group" style="justify-content: center; margin-top: 32px;">
+                <a href="#sample" class="btn btn-primary">Get Sample Data</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="text-center">Simple, Transparent Pricing</h2>
+            <p class="text-center">Choose the plan that fits your needs. No hidden fees.</p>
+            
+            <div class="pricing-toggle">
+                <div class="toggle-container">
+                    <input type="checkbox" id="pricingToggle" class="toggle-input">
+                    <label for="pricingToggle" class="toggle-label">
+                        <span class="toggle-option">Pay-as-you-go</span>
+                        <span class="toggle-option">Monthly</span>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div id="paygPricing" class="pricing-grid">
+                <div class="card pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">Rp 5,000,000</div>
+                    <ul class="list">
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>500 leads</span>
+                        </li>
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>50 WhatsApp C-level</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="margin-top: 16px;">Get Started</a>
+                </div>
+                <div class="card pricing-card popular">
+                    <h3>Standard</h3>
+                    <div class="price">Rp 7,000,000</div>
+                    <ul class="list">
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>1,000 leads</span>
+                        </li>
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>100 WhatsApp C-level</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="margin-top: 16px;">Get Started</a>
+                </div>
+                <div class="card pricing-card">
+                    <h3>Pro</h3>
+                    <div class="price">Rp 10,000,000</div>
+                    <ul class="list">
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>2,000 leads</span>
+                        </li>
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>200 WhatsApp C-level</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="margin-top: 16px;">Get Started</a>
+                </div>
+            </div>
+            
+            <div id="monthlyPricing" class="pricing-grid" style="display: none;">
+                <div class="card pricing-card" style="grid-column: 2;">
+                    <h3>Monthly</h3>
+                    <div class="price">Rp 3,000,000/mo</div>
+                    <ul class="list">
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>300 leads/month</span>
+                        </li>
+                        <li class="list-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                            <span>30 WhatsApp C-level</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="margin-top: 16px;">Get Started</a>
+                </div>
+            </div>
+            
+            <p class="text-center" style="margin-top: 32px;">Enterprise pricing available for larger needs.</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: #f8f8f8;">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="text-center">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do you verify the data?</span>
+                    <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>We use a multi-step verification process including email validation tools, manual checks, and cross-referencing with multiple data sources to ensure accuracy.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's your data refresh rate?</span>
+                    <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Our database is updated monthly, with critical fields like email addresses verified weekly for active customers.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I get custom fields?</span>
+                    <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer custom fields for specific needs. Contact us to discuss your requirements.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's your refund policy?</span>
+                    <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>If more than 15% of emails in your list bounce, we'll replace them or refund the affected portion.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How soon will I get my data?</span>
+                    <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="faq-answer">
+                    <p>Standard lists are delivered within 2 business days. Custom lists may take 3-5 business days depending on complexity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Strip -->
+    <section class="cta-strip">
+        <div class="container">
+            <h2>Ready to boost results without bounce issues?</h2>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="#sample" class="btn btn-primary" style="background: var(--bg); color: var(--primary);">Get Sample Data</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+        <div class="container grid grid-2">
+            <div>
+                <h2>Contact Us</h2>
+                <p>Have questions or ready to get started? Send us a message and we'll respond within 24 hours.</p>
+                
+                <form id="contactForm" style="margin-top: 32px;">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Work Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Job Title</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="icp">Short ICP Description</label>
+                        <textarea id="icp"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">I agree to receive emails about Leads+ services</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send & Book a Call</button>
+                </form>
+            </div>
+            
+            <div>
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="360" height="360" rx="16" fill="#d9d9d9"/>
+                    <rect x="40" y="40" width="320" height="320" rx="8" fill="#ffffff"/>
+                    <text x="60" y="80" font-family="Public Sans" font-size="14" font-weight="700">Sample Data Report</text>
+                    <line x1="60" y1="100" x2="340" y2="100" stroke="#d9d9d9" stroke-width="1.5"/>
+                    <text x="60" y="130" font-family="Public Sans" font-size="12">✓ 98% Email Deliverability</text>
+                    <text x="60" y="160" font-family="Public Sans" font-size="12">✓ 95% Data Accuracy</text>
+                    <text x="60" y="190" font-family="Public Sans" font-size="12">✓ 300+ Industries Covered</text>
+                    <text x="60" y="220" font-family="Public Sans" font-size="12">✓ 50+ Data Points Available</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="margin-bottom: 16px;">Leads+</h3>
+                    <p>Verified B2B database provider helping sales teams reduce bounce and get more replies.</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#services">Services</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Legal</h3>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Data Processing</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Contact</h3>
+                    <div class="footer-links">
+                        <a href="mailto:hello@leadplus.com">hello@leadplus.com</a>
+                        <a href="tel:+6212345678">+62 1234 5678</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Leads+. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <a href="#sample" class="btn btn-primary">Get Sample Data</a>
+    </div>
+
+    <script>
+        // Animation toggle
+        const animationToggle = document.getElementById('animationToggle');
+        const globe = document.getElementById('globe');
+        
+        // Check localStorage for preference
+        if (localStorage.getItem('animationPref') === 'off') {
+            animationToggle.checked = true;
+            globe.style.animation = 'none';
+        }
+        
+        animationToggle.addEventListener('change', function() {
+            if (this.checked) {
+                globe.style.animation = 'none';
+                localStorage.setItem('animationPref', 'off');
+            } else {
+                globe.style.animation = 'rotate 20s linear infinite';
+                localStorage.setItem('animationPref', 'on');
+            }
+        });
+        
+        // Pricing toggle
+        const pricingToggle = document.getElementById('pricingToggle');
+        const paygPricing = document.getElementById('paygPricing');
+        const monthlyPricing = document.getElementById('monthlyPricing');
+        
+        pricingToggle.addEventListener('change', function() {
+            if (this.checked) {
+                paygPricing.style.display = 'none';
+                monthlyPricing.style.display = 'grid';
+            } else {
+                paygPricing.style.display = 'grid';
+                monthlyPricing.style.display = 'none';
+            }
+        });
+        
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Before/After slider
+        const sliderContainer = document.querySelector('.slider-container');
+        if (sliderContainer) {
+            const before = sliderContainer.querySelector('.slider-before');
+            const handle = sliderContainer.querySelector('.slider-handle');
+            let isDragging = false;
+            
+            handle.addEventListener('mousedown', () => {
+                isDragging = true;
+            });
+            
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const containerRect = sliderContainer.getBoundingClientRect();
+                let x = e.clientX - containerRect.left;
+                
+                // Keep within bounds
+                x = Math.max(0, Math.min(x, containerRect.width));
+                
+                const percent = (x / containerRect.width) * 100;
+                before.style.width = `${percent}%`;
+                handle.style.left = `${percent}%`;
+            });
+            
+            // Touch support
+            handle.addEventListener('touchstart', () => {
+                isDragging = true;
+            });
+            
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+            
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                
+                const containerRect = sliderContainer.getBoundingClientRect();
+                let x = e.touches[0].clientX - containerRect.left;
+                
+                // Keep within bounds
+                x = Math.max(0, Math.min(x, containerRect.width));
+                
+                const percent = (x / containerRect.width) * 100;
+                before.style.width = `${percent}%`;
+                handle.style.left = `${percent}%`;
+            });
+        }
+        
+        // Sticky CTA
+        const stickyCta = document.getElementById('stickyCta');
+        let lastScrollPosition = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollPosition = window.pageYOffset;
+            
+            // Show/hide based on scroll direction
+            if (currentScrollPosition > lastScrollPosition) {
+                // Scrolling down
+                stickyCta.classList.remove('visible');
+            } else {
+                // Scrolling up
+                if (currentScrollPosition > 300) {
+                    stickyCta.classList.add('visible');
+                }
+            }
+            
+            lastScrollPosition = currentScrollPosition;
+        });
+        
+        // Counter animation
+        const counters = [
+            { element: document.getElementById('bounceCounter'), target: 5, suffix: '%' },
+            { element: document.getElementById('openCounter'), target: 45, suffix: '%' },
+            { element: document.getElementById('replyCounter'), target: 22, suffix: '%' }
+        ];
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    counters.forEach(counter => {
+                        if (counter.element && !counter.element.dataset.animated) {
+                            animateCounter(counter);
+                            counter.element.dataset.animated = 'true';
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('#proof'));
+        
+        function animateCounter(counter) {
+            const duration = 2000;
+            const start = 0;
+            const increment = counter.target / (duration / 16);
+            
+            let current = start;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= counter.target) {
+                    clearInterval(timer);
+                    current = counter.target;
+                }
+                counter.element.textContent = Math.floor(current) + (counter.suffix || '');
+            }, 16);
+        }
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will contact you soon.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
